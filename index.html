@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Payment Solution | Zexel Pay</title>
+  <meta name="description" content="Zexel gestiona, factura y paga a los creadores con los que trabajan marcas, agencias y plataformas, en más de 150 países y con una sola factura.">
+  <meta name="theme-color" content="#F7F8FC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <!-- Sprite de iconos (Lucide, trazo 1.75) -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <defs>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.02l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.02.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></symbol>
+      <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 13h.01"/><path d="M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="2"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4"/><path d="M17 19h4"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+      <symbol id="i-approve" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Ir al contenido</a>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Zexel, inicio">
+        <img src="assets/logo-black.png" alt="Zexel" width="120" height="42">
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li class="has-menu">
+            <button class="nav-link" aria-expanded="false" aria-controls="menu-soluciones">Soluciones <svg class="icon icon-sm"><use href="#i-chevron"/></svg></button>
+            <div class="mega" id="menu-soluciones">
+              <a class="mega-item" href="https://zexel.io/zexel-pay-marcas-y-agencias/">
+                <strong>Para marcas y agencias</strong>
+                <span>Automatiza pagos a creadores y afiliados desde una sola plataforma.</span>
+              </a>
+              <a class="mega-item" href="https://zexel.io/zexel-pay-plataformas/">
+                <strong>Para plataformas</strong>
+                <span>Integra pagos masivos a tus usuarios con infraestructura lista para escalar.</span>
+              </a>
+              <a class="mega-item" href="https://zexel.io/zexel-pay-creadores-de-contenido/">
+                <strong>Para creadores</strong>
+                <span>Recibe tus pagos de forma rápida, segura y sin complicaciones fiscales.</span>
+              </a>
+            </div>
+          </li>
+          <li><a class="nav-link" href="https://zexel.io/planes/">Precios</a></li>
+          <li class="has-menu">
+            <button class="nav-link" aria-expanded="false" aria-controls="menu-recursos">Recursos <svg class="icon icon-sm"><use href="#i-chevron"/></svg></button>
+            <div class="mega mega-2col" id="menu-recursos">
+              <div>
+                <p class="mega-title">Recursos</p>
+                <a href="https://zexel.io/noticias/">Noticias</a>
+                <a href="https://zexel.io/potencia_creativa/">Podcast</a>
+                <a href="https://zexel.io/casos-de-exito-2/">Casos de éxito</a>
+                <a href="https://zexel.io/blog/">Blog</a>
+                <a href="https://www.youtube.com/watch?v=F-h7qKuFSxU&amp;list=PL6EFRYbLwniZGslJvHihDEA8XlIQ8x6uN">Tutoriales</a>
+              </div>
+              <div>
+                <p class="mega-title">Descargas gratis</p>
+                <a href="https://zexel.io/checklist-fiscal-para-pagos-a-influencers/">Checklist fiscal para pagos a influencers</a>
+                <a href="https://zexel.io/ebook/">Ebook Influencer Marketing</a>
+                <a href="https://zexel.io/descarga-plantilla/">Plantilla de contrato</a>
+                <a href="https://zexel.io/contrapropuesta-colaboracion/">Contrapropuesta para creadores</a>
+                <a href="https://zexel.io/facturacion-en-campanas-masivas-con-influencers/">Facturación en campañas masivas</a>
+                <a href="https://zexel.io/caso-de-estudio-pago-de-comisiones-en-marketing-de-afiliados/">Pago de comisiones en marketing de afiliados</a>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav-link" href="https://zexel.io/sobre-nosotros/">Nosotros</a></li>
+          <li><a class="nav-link" href="https://zexel.io/contacto/">Contacto</a></li>
+          <li><a class="nav-link" href="https://zexel.io/documentacion/">Documentación</a></li>
+        </ul>
+        <div class="nav-actions">
+          <div class="lang" role="group" aria-label="Idioma">
+            <a href="https://zexel.io/" aria-current="true" lang="es">ES</a>
+            <a href="https://zexel.io/en/" lang="en">EN</a>
+          </div>
+          <a class="btn btn-ghost" href="https://pay.zexel.io/auth/signin">Acceder</a>
+          <a class="btn btn-primary" href="https://share.hsforms.com/1e_7dGwHWQ5GIQ1lQOwj7nQtdwrw">Habla con ventas</a>
+        </div>
+      </nav>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú" data-menu-toggle>
+        <svg class="icon icon-open"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close"><use href="#i-x"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div><div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container">
+        <p class="pill"><span class="dot dot-live" aria-hidden="true"></span>Zexel Pay v2 · operativo en más de 150 países</p>
+        <h1 id="hero-title" class="display hero-title">Paga a tus <span class="accent serif">creadores</span> <span class="nowrap">sin complicaciones</span></h1>
+        <p class="lead hero-lead">Contratamos a tus creadores, facturamos sus servicios a tu empresa y les pagamos en más de 150 países. Tú recibes una sola factura.</p>
+        <div class="cta-row center hero-ctas">
+          <a class="btn btn-primary btn-lg" href="https://share.hsforms.com/1e_7dGwHWQ5GIQ1lQOwj7nQtdwrw">Habla con ventas <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost btn-lg" href="https://pay.zexel.io/auth/signin">Soy creador</a>
+        </div>
+        <ul class="hero-trust" aria-label="Garantías">
+          <li><svg class="icon icon-sm"><use href="#i-check"/></svg>Una sola factura por lote</li>
+          <li><svg class="icon icon-sm"><use href="#i-check"/></svg>IRPF, IVA y DAC7 gestionados</li>
+          <li><svg class="icon icon-sm"><use href="#i-check"/></svg>En marcha en menos de una semana</li>
+        </ul>
+
+        <!-- Producto: dos widgets flotantes -->
+        <div class="hero-visual" aria-label="Vista previa del producto">
+          <div class="widget widget-batch" data-batch>
+            <div class="batch-head">
+              <span class="mono">Lote · 4 beneficiarios</span>
+              <span class="mono batch-count" aria-live="polite"><span data-batch-count>0</span>/4 pagados</span>
+            </div>
+            <ul class="batch-list">
+              <li><span class="avatar">AM</span><span>Alex M. <small>· ES</small></span><span class="mono amt">€2.400</span><span class="status">Pendiente</span></li>
+              <li><span class="avatar">JR</span><span>Jordan R. <small>· US</small></span><span class="mono amt">$1.850</span><span class="status">Pendiente</span></li>
+              <li><span class="avatar">LK</span><span>Lina K. <small>· DE</small></span><span class="mono amt">€3.120</span><span class="status">Pendiente</span></li>
+              <li><span class="avatar">SO</span><span>Sara O. <small>· BR</small></span><span class="mono amt">R$ 9.400</span><span class="status">Pendiente</span></li>
+            </ul>
+          </div>
+          <div class="widget widget-invoice">
+            <span class="icon-box sm"><svg class="icon"><use href="#i-file"/></svg></span>
+            <div><strong class="mono">INV-2026-0421</strong><span class="small muted">Factura consolidada · 42 creadores</span></div>
+            <span class="mono inv-amt">€84.200,00</span>
+          </div>
+          <div class="widget widget-payout">
+            <p class="small muted">Lina K. ha cobrado</p>
+            <p class="payout-amt"><span data-count-to="3120">3.120</span><span class="cents">,00 €</span></p>
+            <span class="tag tag-green"><svg class="icon icon-xs"><use href="#i-check"/></svg> Factura e IRPF gestionados</span>
+          </div>
+        </div>
+
+        <div class="logos">
+          <p class="muted-2 small">La eligen equipos que pagan a creadores en +150 países</p>
+          <ul class="logo-row">
+            <li><img src="assets/logo-okz.webp" alt="OKZ" loading="lazy" height="28"></li>
+            <li><img src="assets/logo-cruwi.png" alt="Cruwi" loading="lazy" height="28"></li>
+            <li><img src="assets/logo-monetizee.png" alt="Monetizee" loading="lazy" height="22"></li>
+            <li><img src="assets/logo-influencity.webp" alt="Influencity" loading="lazy" height="26"></li>
+            <li><img src="assets/logo-solana.png" alt="Solana" loading="lazy" height="22"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CÓMO FUNCIONA ===================== -->
+    <section class="section section-alt" id="como-funciona" aria-labelledby="como-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="pill pill-sm">Cómo funciona</p>
+            <h2 id="como-title" class="display h2">Tres pasos. <span class="accent serif">Una</span> factura.</h2>
+          </div>
+          <p class="lead">Zexel actúa como tu agencia de creadores: asumimos el contrato, la factura y los impuestos de cada uno. Tu equipo solo aprueba.</p>
+        </header>
+
+        <ol class="steps steps-compact">
+          <li class="step reveal">
+            <span class="step-n">1</span>
+            <h3 class="h4">Añade a tus creadores</h3>
+            <p class="muted">Sube un CSV, añádelos uno a uno o envíalos por API, con importe, divisa y campaña.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">2</span>
+            <h3 class="h4">Aprueba y paga</h3>
+            <p class="muted">Marketing solicita, finanzas aprueba. Un clic lanza todos los pagos vía PayPal, Wise o banco local.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">3</span>
+            <h3 class="h4">Recibe una factura</h3>
+            <p class="muted">Una única factura consolidada por lote. Nosotros presentamos retenciones e informes ante Hacienda.</p>
+          </li>
+        </ol>
+
+        <ul class="chips chips-center reveal" aria-label="Cumplimiento normativo">
+          <li>IRPF · ES</li><li>IVA · UE</li><li>DAC7</li><li>W-9 · 1099-K · US</li><li>KYC / AML</li><li>RGPD</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== PARA QUIÉN ===================== -->
+    <section class="section" id="para-quien" aria-labelledby="quien-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="pill pill-sm">Para quién</p>
+            <h2 id="quien-title" class="display h2">Para los dos lados del <span class="accent serif">pago</span>.</h2>
+          </div>
+          <p class="lead">Tanto si pagas a decenas de creadores cada mes como si eres el creador que cobra.</p>
+        </header>
+
+        <div class="grid-3">
+          <a class="card audience reveal" href="https://zexel.io/zexel-pay-marcas-y-agencias/">
+            <span class="icon-box"><svg class="icon"><use href="#i-megaphone"/></svg></span>
+            <h3 class="h4">Marcas y agencias</h3>
+            <p class="muted">Escala campañas de influencers y afiliados sin ampliar el equipo de operaciones.</p>
+            <span class="link-more">Ver solución <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="card audience reveal" href="https://zexel.io/zexel-pay-plataformas/">
+            <span class="icon-box"><svg class="icon"><use href="#i-code"/></svg></span>
+            <h3 class="h4">Plataformas y marketplaces</h3>
+            <p class="muted">Integra los pagos a creadores vía API, sin convertirte en entidad fiscal.</p>
+            <span class="link-more">Ver solución <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="card audience audience-green reveal" href="https://zexel.io/zexel-pay-creadores-de-contenido/">
+            <span class="icon-box green"><svg class="icon"><use href="#i-users"/></svg></span>
+            <h3 class="h4">Creadores y afiliados</h3>
+            <p class="muted">Cobra legalmente de cualquier marca del mundo. Sin empresa, sin declaraciones.</p>
+            <span class="link-more">Solicitar un pago <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+
+        <div class="usecase-row reveal">
+          <span class="small muted-2">Casos de uso</span>
+          <ul class="chips">
+            <li>Marketing de influencers</li><li>Afiliados</li><li>UGC</li><li>Clippers</li><li>eSports</li><li>Embajadores de marca</li><li>Partners internacionales</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FUNCIONALIDADES (BENTO) ===================== -->
+    <section class="section section-alt" id="funcionalidades" aria-labelledby="func-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="pill pill-sm">Funcionalidades</p>
+            <h2 id="func-title" class="display h2">Todo lo que tu equipo <span class="accent serif">ya no</span> tendrá que hacer.</h2>
+          </div>
+          <p class="lead">Pensado para la realidad desordenada de pagar a gente que no encaja en una casilla fiscal.</p>
+        </header>
+
+        <div class="bento">
+          <article class="card bento-ai reveal">
+            <div class="feat-top"><span class="icon-box"><svg class="icon"><use href="#i-sparkles"/></svg></span><span class="tag tag-violet">IA</span></div>
+            <h3 class="h4">ZexelAI, tu copiloto fiscal</h3>
+            <p class="muted">Responde dudas fiscales con la fuente citada, resuelve incidencias y sigue cada pago. En español, inglés, portugués o francés.</p>
+            <div class="chat chat-mini" role="img" aria-label="Ejemplo: ZexelAI explica la retención de IRPF de una creadora">
+              <div class="chat-body">
+                <p class="msg msg-user">¿Qué retención de IRPF aplica a Lina K.?</p>
+                <div class="msg msg-ai">
+                  <p>Lina K. es autónoma en ES: aplicamos un 7 % (tipo reducido, primeros 3 años) en la factura INV-0421.</p>
+                  <p class="source">Fuente: normativa fiscal ES · Art. 95.1</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="card feat reveal">
+            <span class="icon-box"><svg class="icon"><use href="#i-layers"/></svg></span>
+            <h3 class="h5">Pagos globales por lotes</h3>
+            <p class="muted small">Cientos de creadores, cualquier divisa, un clic.</p>
+          </article>
+          <article class="card feat reveal">
+            <span class="icon-box"><svg class="icon"><use href="#i-file"/></svg></span>
+            <h3 class="h5">Factura consolidada</h3>
+            <p class="muted small">Una factura por lote, lista para auditoría.</p>
+          </article>
+          <article class="card feat reveal">
+            <span class="icon-box"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <h3 class="h5">Fiscalidad externalizada</h3>
+            <p class="muted small">IRPF, IVA, DAC7 y W-9 gestionados por creador.</p>
+          </article>
+          <article class="card feat reveal">
+            <span class="icon-box"><svg class="icon"><use href="#i-approve"/></svg></span>
+            <h3 class="h5">Aprobaciones multinivel</h3>
+            <p class="muted small">Nada se mueve sin la firma de finanzas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CIFRAS + TESTIMONIO ===================== -->
+    <section class="section section-dark section-dark-2 proof" id="numeros" aria-labelledby="num-title">
+      <div class="container">
+        <h2 id="num-title" class="sr-only">Zexel en cifras</h2>
+        <dl class="stats stats-band">
+          <div class="stat reveal"><dt class="stat-num"><span data-count-to="10">10</span>k<span class="accent">+</span></dt><dd class="muted">Creadores pagados</dd></div>
+          <div class="stat reveal"><dt class="stat-num"><span data-count-to="150">150</span><span class="accent">+</span></dt><dd class="muted">Países</dd></div>
+          <div class="stat reveal"><dt class="stat-num"><span data-count-to="30">30</span><span class="accent">+</span></dt><dd class="muted">Divisas</dd></div>
+          <div class="stat reveal"><dt class="stat-num">99,9<span class="accent">%</span></dt><dd class="muted">Disponibilidad 2025</dd></div>
+        </dl>
+        <figure class="quote reveal">
+          <blockquote>
+            <p>«Zexel <span class="accent">duplicó</span> nuestra capacidad de pagar a creadores, de 600 a 2.000 al mes. Nuestro equipo financiero recuperó una cuarta parte de su semana.»</p>
+          </blockquote>
+          <figcaption><strong>Mariana Castells</strong><span class="muted">Directora Financiera · Cruwi &amp; Co</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <header class="faq-head reveal">
+          <p class="pill pill-sm">FAQ</p>
+          <h2 id="faq-title" class="display h2">Preguntas <span class="accent serif">frecuentes</span>.</h2>
+          <p class="lead">¿No ves la tuya? Te la respondemos en los primeros diez minutos de una llamada.</p>
+        </header>
+
+        <div class="faq-list">
+          <details class="faq" name="faq">
+            <summary><span class="mono faq-n">01</span>¿Quién es la contraparte legal?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+            <p>Zexel. Contratamos directamente al creador, este nos factura a nosotros y nosotros le pagamos asumiendo toda la responsabilidad fiscal. Tu equipo recibe una única factura consolidada por lote y queda fuera de la cadena contractual con cada creador.</p>
+          </details>
+          <details class="faq" name="faq">
+            <summary><span class="mono faq-n">02</span>¿Los creadores necesitan empresa?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+            <p>No. Pagamos a particulares sin actividad registrada, autónomos y empresas por igual. Nuestro onboarding analiza la situación fiscal de cada creador y aplica automáticamente el tratamiento correcto.</p>
+          </details>
+          <details class="faq" name="faq">
+            <summary><span class="mono faq-n">03</span>¿Cómo se estructura el precio?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+            <p>Pagos puntuales: una tarifa por lote, escalonada por volumen. Volumen mensual constante: una cuota de plataforma más una tarifa por lote más baja a medida que creces. Habla con ventas para una propuesta basada en tus últimos 90 días.</p>
+          </details>
+          <details class="faq" name="faq">
+            <summary><span class="mono faq-n">04</span>¿Cuánto se tarda en empezar?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+            <p>Con el cargador de CSV, el mismo día. La integración completa por API para plataformas lleva de 1 a 2 semanas, incluidas las pruebas en sandbox.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA FINAL ===================== -->
+    <section class="section final-cta" id="contacto" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2 id="cta-title" class="display h2">¿Listo para externalizar los <span class="accent serif">pagos</span> a creadores?</h2>
+          <p class="lead">Mapeamos tu flujo actual, te damos precio en una llamada y te ponemos en marcha en menos de una semana.</p>
+          <div class="cta-row center">
+            <a class="btn btn-primary btn-lg" href="https://share.hsforms.com/1e_7dGwHWQ5GIQ1lQOwj7nQtdwrw">Contactar con ventas <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="https://pay.zexel.io/auth/signin">Soy creador</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-black.png" alt="Zexel" width="120" height="42" loading="lazy">
+        <p class="h5">Pagamos a cualquier creador de contenido</p>
+        <p class="muted small">Zexel Pay es la solución de facturación y pagos de influencers y afiliados.</p>
+      </div>
+      <nav aria-label="Soluciones">
+        <h3 class="footer-title">Soluciones</h3>
+        <ul>
+          <li><a href="https://zexel.io/zexel-pay-marcas-y-agencias/">Marcas y agencias</a></li>
+          <li><a href="https://zexel.io/zexel-pay-plataformas/">Plataformas</a></li>
+          <li><a href="https://zexel.io/zexel-pay-creadores-de-contenido/">Creadores</a></li>
+          <li><a href="https://zexel.io/zexel-workspace/">Zexel Workspace</a></li>
+          <li><a href="https://zexel.io/planes/">Precios</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Recursos">
+        <h3 class="footer-title">Recursos</h3>
+        <ul>
+          <li><a href="https://zexel.io/noticias/">Noticias</a></li>
+          <li><a href="https://zexel.io/potencia_creativa/">Podcast</a></li>
+          <li><a href="https://zexel.io/blog/">Blog</a></li>
+          <li><a href="https://zexel.io/casos-de-exito-2/">Casos de éxito</a></li>
+          <li><a href="https://www.youtube.com/watch?v=F-h7qKuFSxU&amp;list=PL6EFRYbLwniZGslJvHihDEA8XlIQ8x6uN">Tutoriales</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Empresa">
+        <h3 class="footer-title">Empresa</h3>
+        <ul>
+          <li><a href="https://zexel.io/sobre-nosotros/">Nosotros</a></li>
+          <li><a href="https://zexel.io/contacto/">Contacto</a></li>
+          <li><a href="https://zexel.io/documentacion/">Documentación</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Información legal">
+        <h3 class="footer-title">Legal</h3>
+        <ul>
+          <li><a href="https://zexel.io/declaracion-de-accesibilidad/">Accesibilidad</a></li>
+          <li><a href="https://zexel.io/politica-de-cookies/">Cookies</a></li>
+          <li><a href="https://zexel.io/politica-de-privacidad/">Privacidad</a></li>
+          <li><a href="https://zexel.io/terminos-y-condiciones/">Términos y condiciones</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p class="small muted">© 2026 Zexel. Todos los derechos reservados.</p>
+      <div class="lang" role="group" aria-label="Idioma">
+        <a href="https://zexel.io/" aria-current="true" lang="es">ES</a>
+        <a href="https://zexel.io/en/" lang="en">EN</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
